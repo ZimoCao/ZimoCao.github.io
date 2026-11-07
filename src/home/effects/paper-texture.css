@@ -1,0 +1,6 @@
+/* Static Paper Texture shared by the readable section surfaces. */
+html[data-paper-texture=enabled] main>section::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:var(--paper-texture);background-size:640px 640px;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.4);opacity:.48;z-index:-1}
+
+/* A printed-paper treatment belongs to the ocean, not the glass frame. */
+html[data-paper-texture=enabled] .ocean-background{isolation:isolate}
+html[data-paper-texture=enabled] .ocean-background::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background-image:var(--paper-texture);background-size:640px 640px;background-repeat:repeat;mix-blend-mode:multiply;filter:grayscale(1);opacity:.22}

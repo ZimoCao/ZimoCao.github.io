@@ -1,0 +1,1 @@
+From https://github.com/jbbixler/liquid-glass (MIT). Local adaptations: preserve old filter references during rebuild; use one displacement pass when chromatic aberration is zero; safely update either filter topology. Site supplies its own surface styling.

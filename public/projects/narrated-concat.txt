@@ -1,0 +1,8 @@
+file 'C:/Users/20251/Documents/ChatGPT/个人资料管理/gallery-demo/public/projects/intro-0.mp4'
+file 'C:/Users/20251/Documents/ChatGPT/个人资料管理/gallery-demo/public/projects/section-0.mp4'
+file 'C:/Users/20251/Documents/ChatGPT/个人资料管理/gallery-demo/public/projects/intro-1.mp4'
+file 'C:/Users/20251/Documents/ChatGPT/个人资料管理/gallery-demo/public/projects/section-1.mp4'
+file 'C:/Users/20251/Documents/ChatGPT/个人资料管理/gallery-demo/public/projects/intro-2.mp4'
+file 'C:/Users/20251/Documents/ChatGPT/个人资料管理/gallery-demo/public/projects/section-2.mp4'
+file 'C:/Users/20251/Documents/ChatGPT/个人资料管理/gallery-demo/public/projects/intro-3.mp4'
+file 'C:/Users/20251/Documents/ChatGPT/个人资料管理/gallery-demo/public/projects/section-3.mp4'

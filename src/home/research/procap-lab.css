@@ -1,0 +1,34 @@
+.motivation{margin:32px 0 0;padding:24px;background:#f0f3ef}.motivation h3{margin:0 0 24px;font-size:20px;font-weight:500}.motivation-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}.motivation-image{position:relative;overflow:hidden;aspect-ratio:3/2;background:#e3e7e0}.motivation-image>img{display:block;width:100%;height:100%;object-fit:contain}.motivation-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.motivation-dim,.motivation-outline{opacity:0;transition:opacity .4s cubic-bezier(.22,1,.36,1)}.motivation-image[data-focus=projection] .motivation-dim{opacity:.5}.motivation-image[data-focus=projection] .motivation-outline{opacity:1}.motivation-image[data-focus=scene] .motivation-outline{opacity:.4;fill:#153442;fill-opacity:.5;stroke:none}.motivation-content{min-width:0}.motivation-content p{margin:0 0 16px}.motivation-question>p{font-size:18px}.motivation button{font:inherit;cursor:pointer;color:#32657b;background:transparent;border:1px solid #c7d2cb;padding:8px 12px;min-height:44px;text-align:left;transition:background .3s cubic-bezier(.22,1,.36,1)}.motivation button:hover{background:#e2ebe5}.motivation button:active{transform:translateY(1px)}.motivation :focus-visible{outline:2px solid #32657b;outline-offset:3px}.motivation-choices{display:grid;gap:12px}.motivation-feedback{color:#526168;font-size:14px}.motivation-tabs{display:flex;gap:8px;margin-bottom:16px}.motivation-tabs button{font-size:12px;flex:1}.motivation-tabs button[aria-selected=true]{color:#fff;background:#355967;border-color:#355967}.motivation-quote{font-size:16px;line-height:1.8}.motivation mark{background:#ead9bd;color:inherit;padding:0 2px}.motivation-explanation{font-size:14px;color:#526168}.motivation-caption{display:block;width:100%;margin-bottom:12px}.motivation-caption span{font-size:12px}.motivation-caption p{font-size:14px;line-height:1.7;margin:8px 0 0}.motivation-caption.is-lit{background:#e0eae5;border-color:#7898a3}.motivation-caption[data-focus=projection].is-lit{background:#eee2d0;border-color:#b79560}.motivation .motivation-reset{border:0;padding:8px 0;font-size:12px}.motivation-source{font-size:12px;color:#78857c;margin:16px 0 0}.motivation [hidden]{display:none!important}@media(max-width:760px){.motivation{padding:16px}.motivation-grid{grid-template-columns:1fr;gap:16px}.motivation h3{font-size:18px;margin-bottom:16px}}@media(prefers-reduced-motion:reduce){.motivation *{transition:none!important}}
+
+.motivation-disclosure{margin-top:16px}
+.motivation-disclosure>summary{display:inline-flex;align-items:center;gap:24px;list-style:none;cursor:pointer;padding:8px 16px;border:1px solid #aebfba;border-radius:4px;color:#32657b;font-size:14px;min-height:44px;background:transparent}
+.motivation-disclosure>summary::-webkit-details-marker{display:none}
+.motivation-disclosure>summary:hover{background:#e8eeea}
+.motivation-disclosure>summary:focus-visible{outline:2px solid #32657b;outline-offset:3px}
+.motivation-disclosure>summary span{font-size:18px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.motivation-disclosure[open]>summary span{transform:rotate(45deg)}
+.motivation{margin:16px 0 0;padding:24px}.motivation h3{margin-bottom:16px}
+.motivation-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.motivation-image{align-self:start}.motivation-tabs{margin-bottom:12px;gap:4px}
+.motivation-caption{padding:8px 12px!important;margin-bottom:8px}.motivation-caption p{margin:4px 0 0;font-size:14px;line-height:1.6}
+.motivation-content p{margin-bottom:12px}.motivation-caption p{margin-bottom:0}
+.motivation-explanation{line-height:1.6}.motivation .motivation-reset{padding:4px 0;min-height:32px}
+.motivation .motivation-collapse{display:block;margin:12px 0 0 auto;padding:4px 8px;min-height:32px;border:0;font-size:12px}
+@media(max-width:760px){.motivation{padding:16px}.motivation-grid{grid-template-columns:1fr;gap:16px}}
+@media(prefers-reduced-motion:reduce){.motivation-disclosure>summary span{transition:none}}
+
+/* Keep the question beside the image and the conclusion below both columns. */
+.research-item{margin-bottom:8px}.motivation-disclosure{margin-top:0}
+.motivation{padding:20px}.motivation-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+.motivation-content h3{font-size:18px;line-height:1.5;margin:0 0 12px}
+.motivation-tabs button{padding:8px;min-height:40px}.motivation-caption p{line-height:1.5}
+.motivation-bottom{margin-top:16px}.motivation-takeaway{margin:0;padding-top:12px;border-top:1px solid #d9e0da;font-size:14px;color:#526168}
+.motivation-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:8px}
+.motivation .motivation-collapse{margin:0 0 0 auto;padding:4px 0}
+.motivation .motivation-reset{padding:4px 0;margin:0}
+@media(max-width:760px){.motivation{padding:16px}.motivation-grid{grid-template-columns:1fr;gap:16px}.motivation-content h3{font-size:18px}}
+
+.research-preview{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.research-preview .project-media{width:100%}
+.motivation-toggle{display:inline-flex;align-items:center;gap:24px;padding:8px 16px;min-height:44px;background:transparent;border:1px solid #aebfba;border-radius:4px;font:inherit;font-size:14px;color:#32657b;cursor:pointer}.motivation-toggle:hover{background:#e8eeea}.motivation-toggle:focus-visible{outline:2px solid #32657b;outline-offset:3px}.motivation-toggle span{font-size:18px}.motivation-toggle[aria-expanded=true] span{transform:rotate(45deg)}.motivation-disclosure[hidden]{display:none}
+
+.research-preview .motivation-toggle{width:100%;justify-content:space-between}

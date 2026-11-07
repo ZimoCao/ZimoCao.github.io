@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1004" viewBox="0 0 459 450"
+     role="img" aria-label="莫忘 Moomit：M字母猫咪时钟图标，折叠扁平版">
+  <title>莫忘 Moomit · M猫咪时钟</title>
+  <defs>
+      <linearGradient id="background" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+        <stop offset="0" stop-color="#FCF9F5"/><stop offset="1" stop-color="#F6F2ED"/>
+      </linearGradient>
+      <linearGradient id="body" x1="0" y1="0" x2="459" y2="450" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#F2CFBC"/><stop offset=".46" stop-color="#D8AA98"/><stop offset="1" stop-color="#E3B9A8"/>
+      </linearGradient>
+      <linearGradient id="frontRibbon" x1="70" y1="50" x2="241" y2="365" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#F5D3C0"/><stop offset=".43" stop-color="#EFC6B2"/>
+        <stop offset=".72" stop-color="#D6A694"/><stop offset="1" stop-color="#D7A898"/>
+      </linearGradient>
+      <linearGradient id="leftFold" x1="85" y1="95" x2="209" y2="193" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#B28375"/><stop offset=".33" stop-color="#C49585" stop-opacity=".96"/><stop offset=".78" stop-color="#CA9C8E" stop-opacity=".25"/><stop offset="1" stop-color="#DDB6A5" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="rightSleeve" x1="392" y1="78" x2="401" y2="391" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#B48B7F"/><stop offset=".48" stop-color="#CB9F91"/><stop offset="1" stop-color="#E2B5A4"/>
+      </linearGradient>
+      <linearGradient id="crease" x1="162" y1="179" x2="264" y2="217" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#E5B8A4"/><stop offset="1" stop-color="#A97B70"/>
+      </linearGradient>
+    <clipPath id="logoClip"><path d="M 82 46
+C 49 45 22 73 22 119
+L 22 345
+C 22 370 39 384 67 387
+C 80 389 93 384 102 377
+C 94 362 92 351 92 340
+L 92 169
+C 92 155 97 147 105 146
+C 117 144 130 155 154 175
+C 182 199 206 217 226 217
+C 247 217 263 205 286 184
+L 324 151
+C 340 143 345 145 351 152
+C 356 159 357 166 357 176
+L 357 349
+C 357 360 354 369 350 376
+C 361 388 380 390 397 385
+C 418 379 430 366 430 344
+L 430 107
+C 430 74 410 47 377 46
+C 353 44 339 52 324 67
+C 289 103 253 138 238 152
+C 230 160 222 159 216 151
+L 139 73
+C 118 53 103 46 82 46
+Z"/></clipPath></defs>
+
+  <path d="M 82 46
+C 49 45 22 73 22 119
+L 22 345
+C 22 370 39 384 67 387
+C 80 389 93 384 102 377
+C 94 362 92 351 92 340
+L 92 169
+C 92 155 97 147 105 146
+C 117 144 130 155 154 175
+C 182 199 206 217 226 217
+C 247 217 263 205 286 184
+L 324 151
+C 340 143 345 145 351 152
+C 356 159 357 166 357 176
+L 357 349
+C 357 360 354 369 350 376
+C 361 388 380 390 397 385
+C 418 379 430 366 430 344
+L 430 107
+C 430 74 410 47 377 46
+C 353 44 339 52 324 67
+C 289 103 253 138 238 152
+C 230 160 222 159 216 151
+L 139 73
+C 118 53 103 46 82 46
+Z" fill="url(#body)"/>
+
+    <g clip-path="url(#logoClip)">
+      <!-- Main front ribbon flows from the left top into a soft central V. -->
+      <path d="M 21 120 C 21 77 52 45 82 46 C 105 46 125 62 156 92
+               C 177 113 205 143 216 152 C 224 160 230 159 238 151
+               C 265 126 292 92 326 65 C 341 53 352 47 371 46
+               C 389 46 401 54 411 67 C 395 58 382 62 371 69
+               C 350 83 327 115 306 139 L 275 177
+               C 256 199 244 214 227 217 C 200 223 177 203 151 182
+               L 122 158 C 110 146 99 143 92 153
+               L 91 338 C 91 359 96 370 102 377 C 88 393 58 392 39 376
+               C 28 368 21 355 21 335 Z" fill="url(#frontRibbon)"/>
+      <!-- Exposed left underfold: translucent toward the centre to keep the original smooth transition. -->
+      <path d="M 79 116 C 79 86 96 65 112 66 C 129 67 143 83 163 102
+               L 218 160 C 204 180 191 187 175 183 C 155 176 137 157 118 147
+               C 102 140 95 149 92 165 L 92 355 L 80 358 Z" fill="url(#leftFold)"/>
+      <!-- Right folded sleeve, continuous no sharp cut at shoulder. -->
+      <path d="M 390 63 C 409 63 431 83 431 112
+               L 431 344 C 431 366 417 381 395 386
+               C 377 390 359 386 350 376
+               C 354 368 357 359 357 349 L 357 175
+               C 357 159 351 148 342 146
+               C 336 144 332 148 324 151
+               L 284 190 C 261 209 246 217 225 217
+               C 250 214 271 192 305 149
+               L 346 103 C 362 83 376 66 390 63 Z" fill="url(#rightSleeve)"/>
+      <!-- A small seamless bridge through the central underfold. -->
+      <path d="M 151 174 C 170 192 196 215 222 216 C 240 219 253 207 270 190
+               C 253 202 240 211 226 215 C 203 222 180 206 163 187 Z"
+            fill="url(#crease)" opacity="0.32"/>
+    </g>
+  <g fill="#A48171"><circle cx="147.5" cy="295.3" r="9.6"/>
+       <circle cx="308.5" cy="295.1" r="9.65"/></g>
+       <path d="M 225.9 253.6 L 225.9 298.3 L 276.8 340.6" fill="none"
+        stroke="#A48171" stroke-width="19.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

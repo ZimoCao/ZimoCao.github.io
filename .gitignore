@@ -1,1 +1,11 @@
-_local
+node_modules/
+dist/
+.qa/
+.npm-cache/
+.local-archive/
+.env
+.env.*
+.dev.vars
+*.log
+.DS_Store
+Thumbs.db

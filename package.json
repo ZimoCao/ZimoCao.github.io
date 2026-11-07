@@ -1,0 +1,23 @@
+{
+  "name": "zimo-cao-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zimo Cao's bilingual research portfolio and interactive 3D gallery",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "start": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@paper-design/shaders": "0.0.82",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "vite": "6.1.0"
+  }
+}

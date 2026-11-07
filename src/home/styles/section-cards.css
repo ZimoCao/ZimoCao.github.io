@@ -1,0 +1,78 @@
+/* Quiet opaque content cards over the continuous liquid-glass surface. */
+main>section{--section-tint:#2c2c2c;background:var(--section-tint);border:1px solid #ffffffa6;border-radius:16px;padding:24px;margin:0 0 24px}
+main>section>h2,main>section>.section-head{margin-bottom:24px}
+main>section>h2::after,main>section>.section-head h2::after{background:#31536620}
+main>section>p:first-of-type{margin-top:0}
+main>section>p:last-child{margin-bottom:0}
+.timeline-item::after{box-shadow:0 0 0 4px #faf9f5}
+.source-credit{padding:0 8px}
+@media(min-width:1184px){
+ .layout>main{padding:32px 24px 24px}
+ .portfolio-glass::before{background:rgba(242,250,255,.55)}
+ .sidebar .mini-gallery{background:#ffffff70;border-color:#ffffff90;color:#173d50}
+ .sidebar-tools button{background:#ffffff80;border-color:#ffffffa0;color:#244658}
+}
+@media(max-width:760px){main>section{padding:20px;border-radius:12px;margin-bottom:20px}main>section>h2,main>section>.section-head{margin-bottom:20px}}
+
+/* Simple section surfaces, without a material library. */
+main>section{
+ position:relative;isolation:isolate;
+ background:var(--section-tint);border:1px solid #3752660c;border-radius:6px;
+ box-shadow:0 1px 2px #17374909,0 5px 16px #1737490a;
+ margin-bottom:28px;transition:box-shadow .25s ease;
+}
+main>section::before,main>section::after{content:none}
+@media(hover:hover) and (pointer:fine){main>section:hover{box-shadow:0 2px 4px #1737490b,0 8px 24px #1737490d}}
+@media(prefers-reduced-motion:reduce){main>section{transition:none}}
+.timeline-item::after{box-shadow:0 0 0 4px #faf9f5}
+@media(max-width:760px){main>section{margin-bottom:24px}}
+
+/* Monochrome sea: media and reading surfaces keep their original colours. */
+.ocean-background{filter:grayscale(1)}
+.shore-visitors{filter:none}
+
+/* Reference: neutral charcoal paper, with restrained graphite edges. */
+main>section{color:#ececea;border:1px solid #ffffff10;border-radius:20px;box-shadow:0 2px 4px #00000012,0 8px 24px #00000016}
+main>section:hover{box-shadow:0 2px 4px #00000018,0 10px 28px #0000001c}
+main>section :is(h2,h3),main>section .project-brand,main>section .project-brand>a{color:#f0f0ed}
+main>section p,main>section .project p,main>section .campus-copy p,main>section .education-record>p{color:#c7c7c3}
+main>section .authors,main>section .authors strong{color:#e2e2df}
+main>section a,main>section .project-brand a:is(:link,:visited,:hover,:active){color:#e0e5e7}
+main>section .honor-year,main>section .project small,main>section .timeline-date{color:#a9aaa7}
+main>section>h2::after,main>section>.section-head h2::after{background:#ffffff17}
+main>section .timeline-item::after{box-shadow:0 0 0 4px #2c2c2c;background:#efefeb}
+main>section .timeline-item::before{background:#ffffff22}
+main>section .motivation-disclosure>summary{color:#deded9;border-color:#ffffff35;background:#ffffff04}
+main>section .motivation-disclosure>summary:hover{background:#ffffff0b}
+main>section .motivation{background:#353535;color:#e5e5e0;border-radius:8px}
+main>section .motivation button{color:#deded9;border-color:#ffffff30}
+main>section .motivation button:hover{background:#ffffff0b}
+main>section .motivation-tabs button[aria-selected=true]{background:#555b5d;color:#fff;border-color:#737a7d}
+main>section .motivation-caption.is-lit{background:#454849;border-color:#89969b}
+main>section .motivation-caption[data-focus=projection].is-lit{background:#494744;border-color:#9a9489}
+main>section .motivation-takeaway{border-color:#ffffff20}
+@media(max-width:760px){main>section{border-radius:16px}}
+
+main>section .motivation-toggle{color:#deded9;border-color:#ffffff35;background:#ffffff04}main>section .motivation-toggle:hover{background:#ffffff0b}
+
+/* Neutral pagination matches the charcoal paper, including focus states. */
+.caobalong-dots button::before{background:#80837f;width:5px;height:5px}
+.caobalong-dots button[aria-pressed=true]::before{background:#efefeb}
+.caobalong-dots button:hover::before{background:#bfc1bc}
+.caobalong-dots button[aria-pressed=true]:hover::before{background:#fff}
+.caobalong-dots button:focus-visible{outline:2px solid #e8e8e2;outline-offset:-4px;border-radius:4px}
+.campus-media .photo-dot::before{background:#a5a6a0;border-color:#25252580;opacity:.85}
+.campus-media .photo-dot[aria-pressed=true]::before{background:#efefeb;border-color:#383838;opacity:1}
+.campus-media .photo-dot:focus-visible{outline-color:#e8e8e2}
+
+/* Project pagination follows the campus photos: inside the media, hover to show. */
+.caobalong-media-layer{position:absolute;inset:0;width:100%;height:100%;min-width:0}
+.caobalong-media-layer>video,.caobalong-media-layer>.caobalong-enlarge{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+.caobalong-stage>.caobalong-dots{position:absolute;left:0;right:0;bottom:0;z-index:3;margin:0;padding:0 4px;gap:0;opacity:0;pointer-events:none;background:linear-gradient(transparent,#00000030);transition:opacity .25s ease}
+.caobalong-stage:hover>.caobalong-dots,.caobalong-stage:focus-within>.caobalong-dots{opacity:1;pointer-events:auto}
+.caobalong-stage>.caobalong-dots button{position:relative;pointer-events:none;width:28px;height:36px;min-height:36px}
+.caobalong-stage:hover>.caobalong-dots button,.caobalong-stage:focus-within>.caobalong-dots button{pointer-events:auto}
+.caobalong-stage>.caobalong-dots button::before{width:6px;height:6px;border:1px solid #25252580;background:#a5a6a0;opacity:.85}
+.caobalong-stage>.caobalong-dots button[aria-pressed=true]::before{background:#efefeb;border-color:#383838;opacity:1}
+@media(hover:none){.caobalong-stage>.caobalong-dots{opacity:1;pointer-events:auto}.caobalong-stage>.caobalong-dots button{pointer-events:auto;min-width:28px;height:44px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){.caobalong-stage>.caobalong-dots{transition:none}}

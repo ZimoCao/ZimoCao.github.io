@@ -1,0 +1,104 @@
+{
+  "duration": 66.4953,
+  "starts": [
+    0,
+    3.756,
+    8.921,
+    12.678,
+    17.219,
+    20.975,
+    24.732,
+    28.488,
+    32.798,
+    37.108,
+    42.446,
+    46.756,
+    50.916,
+    55.226,
+    58.983,
+    62.739
+  ],
+  "slides": [
+    {
+      "effects": 0,
+      "seconds": 3,
+      "slide": 1
+    },
+    {
+      "effects": 13,
+      "seconds": 4.4,
+      "slide": 2
+    },
+    {
+      "effects": 4,
+      "seconds": 3,
+      "slide": 3
+    },
+    {
+      "effects": 12,
+      "seconds": 3.78,
+      "slide": 4
+    },
+    {
+      "effects": 9,
+      "seconds": 3,
+      "slide": 5
+    },
+    {
+      "effects": 5,
+      "seconds": 3,
+      "slide": 6
+    },
+    {
+      "effects": 9,
+      "seconds": 3,
+      "slide": 7
+    },
+    {
+      "effects": 6,
+      "seconds": 3,
+      "slide": 8
+    },
+    {
+      "effects": 8,
+      "seconds": 3,
+      "slide": 9
+    },
+    {
+      "effects": 29,
+      "seconds": 4.022,
+      "slide": 10
+    },
+    {
+      "effects": 24,
+      "seconds": 3,
+      "slide": 11
+    },
+    {
+      "effects": 12,
+      "seconds": 3.402,
+      "slide": 12
+    },
+    {
+      "effects": 9,
+      "seconds": 3,
+      "slide": 13
+    },
+    {
+      "effects": 60,
+      "seconds": 3,
+      "slide": 14
+    },
+    {
+      "effects": 38,
+      "seconds": 3,
+      "slide": 15
+    },
+    {
+      "effects": 0,
+      "seconds": 3,
+      "slide": 16
+    }
+  ],
+  "note": "Native slide timing plus transition durations, calibrated to exported video duration."
+}
