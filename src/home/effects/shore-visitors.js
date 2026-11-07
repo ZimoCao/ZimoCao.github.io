@@ -7,14 +7,18 @@ function escape(v){if(!v||v.fast)return;v.fast=true;const dir=v.right?-1:1;const
 const colourLayer=document.createElement('canvas');const colourCtx=colourLayer.getContext('2d');
 function size(){canvas.width=colourLayer.width=innerWidth;canvas.height=colourLayer.height=innerHeight;}
 addEventListener('resize',size);size();
-let modelRenderer=null,modelScene,modelCamera,model,pendingSummon=false;
+let modelRenderer=null,modelScene,modelCamera,model,pendingSummon=false,oceanApi=null,modelLoading=false;
+function shoreGap(){return Math.max(8,(innerWidth-1120)/2);}
 const summon=document.querySelector('#summon-turtle');
-function summonTurtle(){const gap=Math.max(0,(innerWidth-1120)/2);if(gap<32){summon.title=document.documentElement.lang==='en'?'Widen the window to reveal the shore.':'请加宽窗口以显示海岸';return;}if(!modelRenderer){pendingSummon=true;return;}if(visitors.length>=MAX_VISITORS)return;spawn(gap);next=performance.now()+random(20000,45000);}
+function summonTurtle(){const gap=shoreGap();if(!modelRenderer){pendingSummon=true;return;}if(visitors.length>=MAX_VISITORS)return;spawn(gap);next=performance.now()+random(20000,45000);}
 summon?.addEventListener('click',summonTurtle);
-document.addEventListener('shore-ocean-ready',async event=>{
+document.addEventListener('shore-ocean-ready',event=>{oceanApi=event.detail;prepareModel();});
+async function prepareModel(){
+ if(!oceanApi||modelRenderer||modelLoading)return;
+ modelLoading=true;
  try{
   const T=await import('../../../vendor/shallow-ocean/three-r128.js');
-  model=event.detail.reefEcosystem.createShoreTurtle();
+  model=oceanApi.reefEcosystem.createShoreTurtle();
   if(model.material.uniforms.uPortfolioDirectColour)model.material.uniforms.uPortfolioDirectColour.value=1;
   model.material.uniforms.uCrawl={value:0};
   model.material.vertexShader=model.material.vertexShader.replace('uniform float stroke, turn, clock;', 'uniform float stroke, turn, clock; uniform float uCrawl;').replace('stroke - spanPow * 0.72','stroke + side * 1.57 * uCrawl - spanPow * 0.72').replace('sin(flapPhase) * 0.45','sin(flapPhase) * mix(0.45,0.18,uCrawl)').replace('pos = vec3(shoulderX, shoulderY, shoulderZ) + vec3(rx, ry, rz);','ry += sin(flapPhase) * 0.075 * uCrawl; pos = vec3(shoulderX, shoulderY, shoulderZ) + vec3(rx, ry, rz);');
@@ -22,8 +26,8 @@ document.addEventListener('shore-ocean-ready',async event=>{
   model.geometry.computeBoundingBox();const box=model.geometry.boundingBox;const extent=Math.max(box.max.x-box.min.x,box.max.y-box.min.y)*.65;
   modelCamera=new T.OrthographicCamera(-extent,extent,extent,-extent,.1,100);modelCamera.position.set(0,0,20);modelCamera.lookAt(0,0,0);
   modelRenderer=new T.WebGLRenderer({alpha:true,antialias:true});modelRenderer.setSize(128,128);modelRenderer.setClearColor(0,0);if(pendingSummon){pendingSummon=false;summonTurtle();}
- }catch(error){console.warn('Shore turtle unavailable',error);}
-});
+ }catch(error){console.warn('Shore turtle unavailable',error);}finally{modelLoading=false;}
+}
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const random=(a,b)=>a+Math.random()*(b-a);
 function curve(v,u){const ps=v.points,i=v.segment;const a=ps[i-1]||v.previous||ps[i],b=ps[i],c=ps[i+1],d=ps[i+2]||c;const result={};for(const axis of ['x','y'])result[axis]=.5*((2*b[axis])+(-a[axis]+c[axis])*u+(2*a[axis]-5*b[axis]+4*c[axis]-d[axis])*u*u+(-a[axis]+3*b[axis]-3*c[axis]+d[axis])*u*u*u);return result;}
@@ -44,8 +48,8 @@ function clearVisitorLayers(){if(!painted)return;ctx.clearRect(0,0,canvas.width,
 function tick(now){
  requestAnimationFrame(tick);if(!ctx)return;
  if(document.hidden)return;
- const gap=Math.max(0,(innerWidth-1120)/2);
- if(reduced.matches||gap<32){for(const v of visitors)v.hit.remove();visitors.length=0;marks=[];clearVisitorLayers();return;}
+ const gap=shoreGap();
+ if(reduced.matches){for(const v of visitors)v.hit.remove();visitors.length=0;marks=[];clearVisitorLayers();return;}
  if(visitors.length<MAX_VISITORS&&modelRenderer&&now>next){spawn(gap);next=now+random(20000,45000);}
  if(!visitors.length&&!marks.length){clearVisitorLayers();last=now;return;}
  // A small visitor overlay does not need a full-screen 60 Hz compositing pass.

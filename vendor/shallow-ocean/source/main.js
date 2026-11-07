@@ -102,13 +102,14 @@ const {OceanObjectOcclusion,OceanDriftDuo,OceanPenguinIce,OceanVisitors,OceanMet
 
   // Renderer & Orthographic Top-Down Scene Setup
   const canvas = document.querySelector('#sea');
+  const compactScreen = matchMedia('(max-width:1183px)').matches;
   let renderer;
   try {
     renderer = new T.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: !compactScreen,
       alpha: false,
-      powerPreference: 'high-performance'
+      powerPreference: compactScreen ? 'low-power' : 'high-performance'
     });
   } catch (e) {
     document.querySelector('#loading span').textContent = 'WebGL is unavailable on this device.';

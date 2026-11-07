@@ -51,6 +51,10 @@ main>section .motivation-tabs button[aria-selected=true]{background:#555b5d;colo
 main>section .motivation-caption.is-lit{background:#454849;border-color:#89969b}
 main>section .motivation-caption[data-focus=projection].is-lit{background:#494744;border-color:#9a9489}
 main>section .motivation-takeaway{border-color:#ffffff20}
+/* Supporting copy stays as legible as the captions on charcoal surfaces. */
+main>section .motivation :is(.motivation-explanation,.motivation-feedback,.motivation-takeaway){color:#c7c7c3}
+/* Emphasize the mistaken phrase without a pale block behind light text. */
+main>section .motivation mark{background:transparent;color:inherit;padding:0;font-weight:600;text-decoration:underline;text-decoration-color:#a9aaa7;text-decoration-thickness:1px;text-underline-offset:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 @media(max-width:760px){main>section{border-radius:16px}}
 
 main>section .motivation-toggle{color:#deded9;border-color:#ffffff35;background:#ffffff04}main>section .motivation-toggle:hover{background:#ffffff0b}

@@ -4,9 +4,11 @@ export const PERFORMANCE_PROFILES = Object.freeze([
   Object.freeze({name:'medium',fps:60,maxDpr:1.1,maxPixels:1920*1080,shadows:32,particles:.65,migration:720}),
   Object.freeze({name:'high',fps:60,maxDpr:1.6,maxPixels:2560*1440,shadows:64,particles:1,migration:1440})
 ]);
+const COMPACT_PROFILES=Object.freeze(PERFORMANCE_PROFILES.map(profile=>Object.freeze({...profile,fps:30,maxDpr:Math.min(profile.maxDpr,1),maxPixels:480*960,shadows:12,particles:.2,migration:180})));
 export function createPerformancePolicy(initial=0){
+  const compact=globalThis.matchMedia('(max-width:1183px)');
   let mode=0,level=1,nextFrame=0,elapsed=0,samples=0,slow=0,fast=0,cooldown=0,observedFps=0;
-  const profile=()=>PERFORMANCE_PROFILES[level];
+  const profile=()=>(compact.matches?COMPACT_PROFILES:PERFORMANCE_PROFILES)[level];
   function resetSampling(){elapsed=0;samples=0;slow=0;fast=0;}
   function setMode(value){mode=Number.isFinite(value)?Math.max(0,Math.min(3,Math.round(value))):0;level=mode===0?1:mode-1;nextFrame=0;cooldown=20;resetSampling();}
   setMode(initial);

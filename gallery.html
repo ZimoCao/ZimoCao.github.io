@@ -38,6 +38,11 @@ body[data-ui="natural"] #tour-sections{display:none!important}
 body[data-ui="natural"][data-mode="tour"] #tour-sections{display:flex!important;bottom:80px!important;padding:4px 12px;background:#222820b8!important;gap:16px}
 body[data-ui="natural"] #projection-controls{display:none!important}
 body[data-ui="natural"][data-mode="tour"] #projection-controls{display:flex!important;bottom:136px!important}
+body[data-ui="natural"][data-mode="roam"].viewing-exhibit #projection-controls{display:flex!important}
+body[data-mode="roam"] #projection-controls select{display:none}
+#projection-controls{width:max-content}
+nav[aria-label="参观模式"]>*{flex-shrink:0;white-space:nowrap}
+@media(max-width:700px){body[data-ui="natural"] nav[aria-label="参观模式"]{width:max-content;max-width:calc(100vw - 24px);flex-wrap:nowrap}body[data-ui="natural"] nav[aria-label="参观模式"] button,body[data-ui="natural"] nav .home-link{min-width:0;padding:8px 12px;font-size:12px}}
 body[data-ui="natural"] nav[aria-label="参观模式"]{gap:4px;padding:4px;background:#222820d9!important;border-radius:8px;opacity:1}
 body[data-ui="natural"] nav[aria-label="参观模式"] button{min-width:128px;padding:12px 24px;border-radius:4px;font-size:14px}
 body[data-ui="natural"] nav[aria-label="参观模式"] button[aria-pressed="true"]{background:#e8e2d2;color:#343d31}

@@ -66,3 +66,15 @@ html[data-paper-texture=enabled] :is(.sidebar-profile-card,.sidebar-nav-card,.si
 
 /* 25% white tint on the frame surface; content opacity remains unchanged. */
 @media(min-width:1184px){.portfolio-glass{background:rgba(255,255,255,.25)}}
+
+/* Keep the moving sea visible between reading cards on phones and tablets. */
+@media(max-width:1183px){
+ html,body{height:100%;overflow:hidden}
+ body::before,body::after,.layout::before{display:none}
+ .layout{position:fixed;inset:8px;width:auto;max-width:none;margin:0;padding:16px;border-radius:24px;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scroll-padding:24px;scrollbar-width:none}
+ .layout::-webkit-scrollbar{display:none}
+ .sidebar{position:static;width:auto;max-height:none;overflow:visible}
+ .layout,.layout>main{background:transparent}
+ .portfolio-glass{display:block;position:fixed;inset:8px;z-index:-1;border-radius:24px;background:rgba(255,255,255,.25);border:1px solid #ffffff60;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .portfolio-glass::before,.portfolio-glass::after{display:none}
+}

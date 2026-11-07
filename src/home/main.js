@@ -63,7 +63,8 @@ function updateCurrentSection(){
  linkedSections.forEach((section,i)=>{if(section&&section.getBoundingClientRect().top<=line)current=i;});
  const panel=document.querySelector('.layout>main');
  const contained=matchMedia('(min-width:1184px)').matches;
- const atEnd=contained ? panel.scrollTop>0&&panel.scrollTop+panel.clientHeight>=panel.scrollHeight-4 : scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+ const scroller=contained?panel:document.querySelector('.layout');
+ const atEnd=scroller.scrollTop>0&&scroller.scrollTop+scroller.clientHeight>=scroller.scrollHeight-4;
  if(atEnd)current=sectionLinks.length-1;
  sectionLinks.forEach((link,i)=>{if(i===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
 }
