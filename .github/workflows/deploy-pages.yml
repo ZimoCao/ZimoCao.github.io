@@ -15,6 +15,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      VITE_WALL_URL: ${{ vars.VITE_WALL_URL || 'https://script.google.com/macros/s/AKfycbx-vKuPwueppasRy6pOa59Tzr69s8EK-OMfv82UuwBTrB2eqCp2FOosfu9w9-rnDhIc/exec' }}
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -24,10 +26,29 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Verify anonymous wall access before publishing
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const origin = 'https://zimocao.github.io';
+          async function check(body) {
+            const response = await fetch(process.env.VITE_WALL_URL, {
+              method: body ? 'POST' : 'GET', headers: { origin },
+              body: JSON.stringify(body), signal: AbortSignal.timeout(30000)
+            });
+            assert(response.ok);
+            assert(['*',origin].includes(response.headers.get('access-control-allow-origin')));
+            const data = await response.json();
+            assert(Array.isArray(data.notes) && data.notes.every(n => n.public === true));
+            return data;
+          }
+          assert((await check()).ok);
+          // Slot 4 is permanently reserved. Exercise POST without publishing test content.
+          assert.equal((await check({slot:4,author:'CI',text:'check',public:true,color:0})).code,'occupied');
+          JS
       - run: npm run build
         env:
           VITE_GA4_ID: ${{ vars.VITE_GA4_ID }}
-          VITE_WALL_URL: ${{ vars.VITE_WALL_URL }}
       - name: Preserve existing ProCap project page
         run: cp -R ProCap dist/ProCap
       - name: Upload static site
