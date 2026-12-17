@@ -3,7 +3,12 @@ const lab = document.querySelector('.motivation');
 if (lab) {
  const disclosure = lab.closest('.motivation-disclosure');
  const toggle = document.querySelector('.motivation-toggle');
- function expand(open){disclosure.hidden=!open;toggle.setAttribute('aria-expanded',String(open));}
+ const label = toggle.querySelector('.toggle-label');
+ function expand(open) {
+   disclosure.hidden = !open;
+   toggle.setAttribute('aria-expanded', String(open));
+   label.textContent = open ? '收起互动演示' : '展开互动演示';
+ }
  toggle.onclick=()=>expand(disclosure.hidden);
  lab.querySelector('.motivation-collapse').onclick=()=>{expand(false);toggle.focus();};
  const image = lab.querySelector('.motivation-image');

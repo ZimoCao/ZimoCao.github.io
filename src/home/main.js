@@ -1,3 +1,4 @@
+import './analytics.js';
 import {assetUrl} from '../shared/asset-url.js';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('.campus-media').forEach(gallery => {
@@ -52,36 +53,7 @@ if(moomitVideo){
 import {attachQuietVideo} from '../shared/media/quiet-video.js';
 if(moomitVideo){const controls=document.createElement('div');controls.className='quiet-video-controls';moomitVideo.parentElement.after(controls);attachQuietVideo(moomitVideo,controls);}
 
-// Keep the current section visible in the sidebar without changing link layout.
-const sectionLinks=[...document.querySelectorAll('.sidebar nav a[href^="#"]')];
-const linkedSections=sectionLinks.map(link=>document.getElementById(link.hash.slice(1)));
-let sectionFrame=0;
-function updateCurrentSection(){
- sectionFrame=0;
- const line=Math.min(180,innerHeight*.25);
- let current=0;
- linkedSections.forEach((section,i)=>{if(section&&section.getBoundingClientRect().top<=line)current=i;});
- const panel=document.querySelector('.layout>main');
- const contained=matchMedia('(min-width:1184px)').matches;
- const scroller=contained?panel:document.querySelector('.layout');
- const atEnd=scroller.scrollTop>0&&scroller.scrollTop+scroller.clientHeight>=scroller.scrollHeight-4;
- if(atEnd)current=sectionLinks.length-1;
- sectionLinks.forEach((link,i)=>{if(i===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
-}
-function scheduleSection(){if(!sectionFrame)sectionFrame=requestAnimationFrame(updateCurrentSection);}
-addEventListener('scroll',scheduleSection,{passive:true,capture:true});
-addEventListener('resize',scheduleSection);
-addEventListener('load',scheduleSection);
-updateCurrentSection();
-
-import './effects/ocean-background.js';
-
-import './effects/shore-visitors.js';
-
 import '../shared/i18n/language.js';
-
-import './styles/section-cards.css';
-
-import './effects/paper-texture.js';
-
-import './layout/sidebar.js';
+import './hero-loop.js';
+import './motion.js';
+import './media-viewer.js';

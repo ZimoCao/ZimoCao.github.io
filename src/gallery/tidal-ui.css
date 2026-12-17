@@ -1,0 +1,95 @@
+* {box-sizing:border-box}
+body {margin:0; overflow:hidden; background:#222; color:#f7f2e9; font:14px/1.5 "Microsoft YaHei",sans-serif}
+canvas {display:block;touch-action:none}
+button,select {background:none;color:inherit;border:0;font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible {outline:2px solid #ffc4a1;outline-offset:1px}
+#status {display:none}
+#error {position:absolute;top:42%;left:50%;transform:translateX(-50%);background:#201c19ed}
+#error:not(:empty) {padding:20px}
+#error button {display:block;color:#ffad82}
+.gallery-home,#solar-clock {
+  position:fixed;top:clamp(15px,2.5vw,22px);height:42px;display:flex;align-items:center;
+  padding:0 16px;border-radius:24px;background:#211d18dc;color:inherit;
+  border:1px solid #ffffff20;backdrop-filter:blur(14px);text-decoration:none;
+}
+.gallery-home {left:3vw}
+#solar-clock {right:3vw;gap:9px;font-variant-numeric:tabular-nums;cursor:ew-resize;touch-action:none;user-select:none}
+#solar-clock svg,#close svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round}
+#solar-clock svg {color:#ffb38c}
+#solar-clock.night .sun,#solar-clock:not(.night) .moon {display:none}
+#solar-clock.paused::after {content:"";width:3px;height:9px;border-inline:2px solid #ffb38c}
+dialog {
+  width:min(440px,calc(100vw - 32px));max-height:86dvh;padding:clamp(24px,4vw,34px);
+  color:#f7f2e9;background:#1c1916ed;backdrop-filter:blur(20px);
+  border:1px solid #ffffff24;border-radius:22px;box-shadow:0 22px 70px #0004;
+}
+dialog::backdrop {background:#120f0d54;backdrop-filter:blur(4px)}
+#category {color:#ffb38c;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+dialog h2 {margin:12px 0;font:normal 28px/1.35 Georgia,"Songti SC",SimSun,serif}
+dialog p {margin:0;color:#e1dad3;line-height:1.9;font-size:15px}
+#close {position:absolute;right:11px;top:11px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#e1dad3}
+#close:hover,#solar-clock:hover {background-color:#443d36;color:#ffb38c}
+#close:focus:not(:focus-visible) {outline:none}
+nav,#projection-controls,.picker {display:flex;align-items:center}
+nav {
+  position:fixed;bottom:calc(clamp(18px,4vh,44px) + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  background:linear-gradient(175deg,#ffffff16,transparent 60%),#211f1dc4;
+  backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);
+  border:1px solid #ffffff36;border-radius:99px;padding:6px;
+  box-shadow:inset 0 1px 1px #fff2,0 6px 24px #0002;white-space:nowrap;
+}
+nav button,select {height:40px;border-radius:24px}
+nav button {padding:0 18px}
+nav button,nav select {transition:background-color .18s,color .18s}
+nav button:hover,select:hover,.gallery-home:hover {color:white;background-color:#ffffff20}
+nav button:active,nav select:active {background-color:#ffffff30}
+#projection-controls::before {content:"";width:1px;height:15px;background:#fff3;margin-right:6px}
+#roam,.picker,#projection-controls {position:relative}
+.picker::after {content:"";position:absolute;right:14px;top:16px;width:5px;height:5px;border-bottom:1px solid;border-right:1px solid;transform:rotate(45deg);pointer-events:none}
+select {appearance:none;padding:0 30px 0 14px;color-scheme:dark}
+nav .picker-toggle {padding:0 30px 0 14px}
+.picker:has([aria-expanded=true])::after {transform:rotate(225deg);top:18px}
+.picker-panel {
+  position:fixed;z-index:6;padding:6px;min-width:172px;max-height:calc(100dvh - 120px);overflow:auto;
+  background:linear-gradient(165deg,#ffffff12,transparent 70%),#211e1ada;
+  border:1px solid #ffffff2b;border-radius:21px;box-shadow:0 10px 32px #0003,inset 0 1px #ffffff12;
+  backdrop-filter:blur(24px) saturate(130%);-webkit-backdrop-filter:blur(24px) saturate(130%);
+}
+.picker-panel button {display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;height:40px;padding:0 13px;border-radius:15px}
+.picker-panel [aria-checked=true] {background:#ffffff16;color:#ffe4ca}
+.picker-panel [aria-checked=true]::after {content:'✓';font-size:13px}
+.picker-panel button:is(:hover,:focus-visible) {background:#ffffff24;outline:none}
+body.entered::after {content:'';position:fixed;inset:0;z-index:10;background:#49382a url('/gallery/carve-inside.webp') center/cover no-repeat;pointer-events:none;opacity:0;transition:opacity .46s ease-out}
+body.arrival::after {opacity:1;transition:none}
+@media(max-width:700px){body.entered::after{background-image:url('/gallery/carve-mobile-inside.webp')}}
+#projection-controls {padding:0 5px}
+#projection-controls button {width:38px;display:grid;place-items:center;padding:0}
+svg {display:block}
+#projection-controls svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#play svg {fill:currentColor;stroke:none}
+#play {color:#ffb38c}
+#projection-controls span {font:13px/1.3 Arial,sans-serif;font-variant-numeric:tabular-nums;color:#ddd6ce;text-align:center;min-width:54px}
+#play.playing .start,#play:not(.playing) .stop,
+body:not([data-mode="idle"]) #visit-wall,body:not([data-mode="wall"]) #write,
+body:not([data-mode="idle"]) #tour,body:not([data-mode="idle"]) #roam,
+body[data-mode="idle"] #modes,body:not([data-mode="tour"]) #stations,
+body:not(.viewing-exhibit) #projection-controls,#pad {display:none}
+@media (max-width:700px),(pointer:coarse) {
+  body[data-mode="roam"] #pad {display:grid;grid-template-columns:repeat(3,44px);gap:4px;position:fixed;right:14px;bottom:90px}
+  #pad button {touch-action:none;background:#211d18cc;height:44px;border-radius:50%;font-size:12px}
+  #pad [data-key=w] {grid-column:2}
+  #pad [data-key=a] {grid-column:1}
+}
+@media (max-width:510px) {
+  nav {padding:4px 6px;font-size:12px}
+  select,nav .picker-toggle {padding:0 19px 0 9px}
+  .picker::after {right:8px}
+  #projection-controls {padding:0}
+  #projection-controls button {width:32px}
+  #projection-controls span {font-size:12px;min-width:40px}
+  .gallery-home,#solar-clock {font-size:13px;height:38px;padding:0 13px}
+}
+@media (max-width:345px) {
+  #projection-controls button {width:28px}
+  nav {padding-inline:2px;font-size:11px}
+}

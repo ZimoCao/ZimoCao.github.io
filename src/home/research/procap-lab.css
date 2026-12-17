@@ -29,6 +29,4 @@
 @media(max-width:760px){.motivation{padding:16px}.motivation-grid{grid-template-columns:1fr;gap:16px}.motivation-content h3{font-size:18px}}
 
 .research-preview{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.research-preview .project-media{width:100%}
-.motivation-toggle{display:inline-flex;align-items:center;gap:24px;padding:8px 16px;min-height:44px;background:transparent;border:1px solid #aebfba;border-radius:4px;font:inherit;font-size:14px;color:#32657b;cursor:pointer}.motivation-toggle:hover{background:#e8eeea}.motivation-toggle:focus-visible{outline:2px solid #32657b;outline-offset:3px}.motivation-toggle span{font-size:18px}.motivation-toggle[aria-expanded=true] span{transform:rotate(45deg)}.motivation-disclosure[hidden]{display:none}
-
-.research-preview .motivation-toggle{width:100%;justify-content:space-between}
+.motivation-disclosure[hidden]{display:none}

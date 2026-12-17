@@ -1,56 +1,94 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>My 3D Gallery</title><style>*{box-sizing:border-box}body{margin:0;background:#dedbd3;color:#292923;font-family:Manrope,'Microsoft YaHei',sans-serif}canvas{display:block}header{color:#f1eee5;text-shadow:0 2px 12px #0009;position:absolute;top:32px;left:32px;pointer-events:none}small{letter-spacing:.2em;font-size:12px}h1{font-size:36px;font-weight:500;margin:12px 0}p{font-size:14px;line-height:1.6}nav{position:absolute;bottom:32px;left:32px;right:32px;display:flex;gap:8px;flex-wrap:wrap}button{padding:12px 16px;border:1px solid #7778;background:#f1eee5e8;color:#292923;cursor:pointer;font:inherit;font-size:14px}button:hover{background:#fff}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid #aa682e}#status{position:absolute;right:32px;top:32px;font-size:12px}dialog{border:0;background:#f3f0e7;max-width:440px;padding:32px}dialog::backdrop{background:#0006}#pad{position:absolute;right:32px;bottom:112px;display:none}#pad button{touch-action:none}#error{position:absolute;top:45%;left:10%;max-width:80%}@media(max-width:600px){header{top:16px;left:16px}h1{font-size:24px}nav{left:16px;right:16px;bottom:16px}#status{top:128px;left:16px}#pad{right:16px;bottom:160px;display:block}}
-/* Three reviewable control designs; content and navigation remain identical. */
-body{--panel:#242824ed;--ink:#f1eee3;--muted:#b9bcaf;--line:#ffffff16;--hover:#ffffff16;--accent:#d6c49d}
-body[data-ui="paper"]{--panel:#f2eee4f5;--ink:#393c34;--muted:#777b6d;--line:#4a4a361c;--hover:#ded8ca;--accent:#786343}
-nav,#projection-controls,#light-controls,#ui-picker{font-family:Manrope,'Microsoft YaHei',sans-serif;box-sizing:border-box;z-index:5}
-nav{left:50%!important;right:auto!important;bottom:24px!important;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 32px #0002;backdrop-filter:blur(16px)}
-nav button,#projection-controls button,#light-controls button{border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:12px;line-height:20px;font-weight:500;padding:8px 12px;white-space:nowrap;transition:background .2s,transform .2s}
-nav button:hover,#projection-controls button:hover,#light-controls button:hover{background:var(--hover)}
-button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#projection-controls{left:50%!important;bottom:96px!important;transform:translateX(-50%);padding:8px 12px!important;gap:8px!important;background:var(--panel)!important;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 20px #0001;max-width:calc(100vw - 32px)}
-#projection-controls select{appearance:none;background:var(--hover);color:var(--ink);border:0;border-radius:8px;padding:8px 24px 8px 12px;font:inherit;font-size:12px;cursor:pointer}
-#projection-controls select option{color:#333;background:#f2eee4}
-#projection-controls span{font-size:12px;color:var(--muted);min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
-#light-controls{background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:12px;padding:16px!important;backdrop-filter:blur(16px);font-size:12px}
-#light-controls p{color:var(--muted);font-size:12px!important}#light-controls input{accent-color:var(--accent)}
-#ui-picker{position:absolute;left:16px;top:16px;display:flex;gap:4px;background:#f2eee4eb;border-radius:12px;padding:4px;box-shadow:0 4px 20px #0001}
-#ui-picker button{font-size:12px;border:0;border-radius:8px;background:transparent;padding:8px 12px;color:#5b5e53}#ui-picker button[aria-pressed="true"]{background:#323a31;color:#f4f0e5}
-#status{top:16px;right:16px;color:#f6f2e8;text-shadow:0 1px 4px #0008;font-size:12px;max-width:45vw;text-align:right}
-body[data-ui="paper"] nav,body[data-ui="paper"] #projection-controls{border-radius:4px;box-shadow:0 4px 20px #0001}body[data-ui="paper"] nav button{border-radius:2px;letter-spacing:.04em}
-body[data-ui="side"] nav{left:16px!important;bottom:24px!important;transform:none;flex-direction:column;align-items:stretch;width:144px;border-radius:12px;gap:2px}body[data-ui="side"] nav button{text-align:left;padding:8px 16px}body[data-ui="side"] #projection-controls{bottom:24px!important;left:calc(50% + 64px)!important}
-@media(max-width:700px){#ui-picker{top:8px;left:8px}#ui-picker button{padding:8px;font-size:12px}#status{display:none}#light-controls{top:64px!important;right:8px!important;padding:8px!important;max-width:200px!important}nav{bottom:12px!important;gap:0;padding:4px}nav button{padding:8px}#projection-controls{bottom:112px!important;gap:2px!important;padding:4px!important}#projection-controls button{padding:8px}body[data-ui="side"] #projection-controls{left:auto!important;right:8px!important;transform:none;bottom:24px!important;max-width:calc(100vw - 176px)} }
-
-body[data-ui="natural"]{--ink:#f4f0e5;--muted:#d4d0c3;--hover:#ffffff18;--accent:#d6c49d}
-body[data-ui="natural"] nav{background:#222820a8!important;backdrop-filter:blur(12px);border:0;box-shadow:none;border-radius:4px;padding:4px 12px;bottom:24px!important;gap:8px;opacity:.65;transition:opacity .25s}
-body[data-ui="natural"] nav:hover,body[data-ui="natural"] nav:focus-within{opacity:1}
-body[data-ui="natural"] nav button{padding:8px;font-size:12px;border-radius:2px;font-weight:400;letter-spacing:.06em}
-body[data-ui="natural"] #projection-controls{display:none!important;background:#222820a8!important;border:0;box-shadow:none;border-radius:4px;bottom:80px!important;padding:4px 8px!important;gap:4px!important;backdrop-filter:blur(12px)}
-body[data-ui="natural"].viewing-exhibit #projection-controls{display:flex!important}
-body[data-ui="natural"] #projection-controls select{background:transparent;border-radius:0;color:#d8d4c7;font-size:12px;padding:8px}
-body[data-ui="natural"] #projection-controls button{padding:8px;border-radius:2px;font-weight:400}
-body[data-ui="natural"] #light-controls{display:none;top:56px!important;right:24px!important;background:#222820d9!important;border:0;border-radius:4px;box-shadow:none}
-body[data-ui="natural"].light-open #light-controls{display:block}
-#light-toggle{position:absolute;right:24px;top:16px;background:#22282078;color:#eeeadd;border:0;border-radius:2px;padding:8px 12px;font-size:12px;cursor:pointer;z-index:6}
-body[data-ui="natural"] #status{display:none}
-@media(max-width:700px){body[data-ui="natural"] nav{bottom:12px!important;width:calc(100vw - 24px);gap:2px;padding:4px}body[data-ui="natural"] #projection-controls{bottom:108px!important}#light-toggle{right:12px;top:12px}}
-
-body[data-ui="natural"] #tour-sections{display:none!important}
-body[data-ui="natural"][data-mode="tour"] #tour-sections{display:flex!important;bottom:80px!important;padding:4px 12px;background:#222820b8!important;gap:16px}
-body[data-ui="natural"] #projection-controls{display:none!important}
-body[data-ui="natural"][data-mode="tour"] #projection-controls{display:flex!important;bottom:136px!important}
-body[data-ui="natural"][data-mode="roam"].viewing-exhibit #projection-controls{display:flex!important}
-body[data-mode="roam"] #projection-controls select{display:none}
-#projection-controls{width:max-content}
-nav[aria-label="参观模式"]>*{flex-shrink:0;white-space:nowrap}
-@media(max-width:700px){body[data-ui="natural"] nav[aria-label="参观模式"]{width:max-content;max-width:calc(100vw - 24px);flex-wrap:nowrap}body[data-ui="natural"] nav[aria-label="参观模式"] button,body[data-ui="natural"] nav .home-link{min-width:0;padding:8px 12px;font-size:12px}}
-body[data-ui="natural"] nav[aria-label="参观模式"]{gap:4px;padding:4px;background:#222820d9!important;border-radius:8px;opacity:1}
-body[data-ui="natural"] nav[aria-label="参观模式"] button{min-width:128px;padding:12px 24px;border-radius:4px;font-size:14px}
-body[data-ui="natural"] nav[aria-label="参观模式"] button[aria-pressed="true"]{background:#e8e2d2;color:#343d31}
-#tour-sections button[aria-current="true"]{color:#efd7a5;background:#ffffff15}
-body:not([data-section="Projects"]) #projection-controls select{display:none}
-@media(max-width:700px){body[data-ui="natural"][data-mode="tour"] #tour-sections{bottom:76px!important;width:calc(100vw - 24px);gap:4px}body[data-ui="natural"][data-mode="tour"] #projection-controls{bottom:132px!important}body[data-ui="natural"] nav[aria-label="参观模式"]{width:auto} }
-#roam-help{display:none;position:absolute;left:50%;bottom:88px;transform:translateX(-50%);background:#222820bd;color:#eeeadd;padding:12px 16px;border-radius:4px;font-size:12px;line-height:1.7;text-align:center;max-width:calc(100vw - 32px);width:max-content;z-index:5}body[data-mode="roam"] #roam-help{display:block}#roam-help button{color:#eeeadd;background:#ffffff12;border:0;border-radius:4px;margin:8px 4px 0;padding:8px 16px;font-size:12px}
-nav .home-link{display:flex;align-items:center;justify-content:center;min-width:128px;padding:12px 24px;border-radius:4px;color:var(--ink);font-size:14px;text-decoration:none;transition:background .3s cubic-bezier(.22,1,.36,1)}
-nav .home-link:hover{background:var(--hover)}nav .home-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media(max-width:700px){body[data-ui="natural"] nav[aria-label="参观模式"] button,nav .home-link{min-width:0;padding:12px 16px}}
-</style><div id="status">正在构建展廊…</div><main id="scene" aria-label="可交互三维展廊"></main><div id="error" role="alert"></div><nav aria-label="展区导航"><a class="home-link" href="./">个人主页</a></nav><div id="pad"><button data-key="w">前进</button><button data-key="a">左移</button><button data-key="s">后退</button><button data-key="d">右移</button></div><dialog><small id="category"></small><h2 id="title"></h2><p id="description"></p><p>内容为演示占位，未载入个人简历、联系方式或私密资料。</p><button id="close">返回展廊</button></dialog><script type="module" src="./src/gallery/main.js"></script></html>
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>曹子墨的3D展馆</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./src/gallery/tidal-ui.css">
+</head>
+<body>
+  <script>
+    if(new URLSearchParams(location.search).get('arrival')==='entry'){
+      document.body.classList.add('entered','arrival');
+      setTimeout(()=>document.body.classList.remove('arrival'),5000);
+    }
+  </script>
+  <div id="status" role="status">正在构建展廊…</div>
+  <main id="scene" aria-label="可交互三维展廊"></main>
+  <div id="error" role="alert"></div>
+  <a class="gallery-home" href="./">← 个人主页</a>
+  <button id="solar-clock" title="点击暂停或继续，左右拖动调时">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></g>
+      <path class="moon" d="M21 14A9.1 9.1 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/>
+    </svg>
+    <span id="clock-readout"></span>
+  </button>
+  <nav aria-label="参观控制">
+    <button id="tour">自动导览</button>
+    <button id="roam">自由漫游</button>
+    <button id="visit-wall">留言墙</button>
+    <div class="picker" id="modes">
+      <select aria-label="参观模式">
+        <option value="idle">建筑外观</option>
+        <option value="tour">自动导览</option>
+        <option value="roam">自由漫游</option>
+        <option value="wall">二楼留言墙</option>
+      </select>
+    </div>
+    <div class="picker" id="stations">
+      <select aria-label="展区与作品">
+        <option value="research">科研 · ProCap</option>
+        <option value="caobalong">项目 · 草把龙</option>
+        <option value="moomit">项目 · Moomit</option>
+        <option value="honors">荣誉经历</option>
+        <option value="experience">校园经历</option>
+      </select>
+    </div>
+    <button id="write">写便签</button>
+    <div id="projection-controls" role="group" aria-label="翻页与播放">
+      <button aria-label="上一页" title="上一页"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="play" aria-label="播放" title="播放"><svg viewBox="0 0 24 24"><path class="start" d="M6 3L21 12 6 21Z"/><path class="stop" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      <button aria-label="下一页" title="下一页"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span></span>
+    </div>
+  </nav>
+  <div id="pad"><button data-key="w">前进</button><button data-key="a">左移</button><button data-key="s">后退</button><button data-key="d">右移</button></div>
+  <dialog aria-labelledby="title" aria-describedby="description">
+    <small id="category"></small>
+    <button id="close" aria-label="返回展廊" title="返回展廊"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <h2 id="title"></h2>
+    <p id="description"></p>
+  </dialog>
+  <dialog id="guestbook" aria-labelledby="wall-title">
+    <button id="dismiss" aria-label="关闭留言墙">×</button>
+    <h2><span id="wall-title">写便签</span> <button id="wall-owner" hidden>馆主管理</button></h2>
+    <div id="pinned" hidden></div>
+    <div id="notes"></div>
+    <form>
+      <textarea required maxlength="220" name="text" placeholder="写下你的留言…" aria-label="留言内容"></textarea>
+      <input name="website" hidden autocomplete="off">
+      <div class="identity">
+        <input name="author" required pattern=".*\S.*" maxlength="20" placeholder="署名（必填）" aria-label="署名">
+        <div id="colors" role="group" aria-label="便签颜色"></div>
+      </div>
+      <div class="wall-visibility" role="group" aria-label="留言可见范围">
+        <label><input type="radio" name="audience" value="wall"> <span id="public-label">公开贴到墙上</span></label>
+        <label><input type="radio" name="audience" value="private" checked> <span id="private-label">仅馆主可见</span></label>
+      </div>
+      <div id="placement" hidden>
+        <small id="position-label"></small>
+        <div id="wall-grid" role="group" aria-label="选择贴便签的位置"></div>
+      </div>
+      <div class="send">
+        <small id="privacy"></small>
+        <button type="submit">发送留言</button>
+      </div>
+    </form>
+    <div role="status" id="receipt"></div>
+  </dialog>
+  <script type="module" src="./src/gallery/main.js"></script>
+</body>
+</html>
