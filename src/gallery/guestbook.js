@@ -11,13 +11,8 @@ const names=['杏黄','珊瑚','青绿','海蓝','丁香'];
 
 export function createWall(scene,caseWood){
   const dialog=document.querySelector('#guestbook');
-  if(!url&&!preview){
-    document.querySelector('#visit-wall').remove();
-    document.querySelector('#modes option[value="wall"]').remove();
-    document.querySelector('#write').remove();
-    dialog.remove();
-    return null;
-  }
+  const readOnly=!url&&!preview;
+  if(readOnly)document.querySelector('#write').remove();
   const get=s=>dialog.querySelector(s);
   const form=get('form'),fields=form.elements,receipt=get('#receipt');
   const submit=get('[type=submit]');
@@ -323,7 +318,7 @@ export function createWall(scene,caseWood){
   }
   form.onsubmit=async e=>{
     e.preventDefault();
-    if(reading||busy||submit.disabled)return;
+    if(readOnly||reading||busy||submit.disabled)return;
     if(!visible.checked&&(!privateOption.checked||privateOption.disabled)){
       receipt.textContent='请选择留言的可见范围。';return;
     }
@@ -368,7 +363,11 @@ export function createWall(scene,caseWood){
     const prompt=pinned.get(index), detail=get('#pinned');
     detail.hidden=!prompt;
     if(prompt){detail.style.background=colors[prompt.color];detail.textContent=prompt.detail;}
-    reading=browse||!!selectedId||!!prompt;
+    if(readOnly&&!prompt){
+      detail.hidden=false;
+      detail.textContent='留言墙暂时只读，待共享服务接通后即可贴便签。';
+    }
+    reading=readOnly||browse||!!selectedId||!!prompt;
     get('#wall-title').textContent=browse?'全部留言':reading?'查看便签':'写便签';
     fields.text.value='';fields.author.value='';
     resetComposer();
@@ -385,7 +384,7 @@ export function createWall(scene,caseWood){
     get('#notes').scrollTop=0;
     if(refreshOnOpen&&!prompt)refresh();
   }
-  document.querySelector('#write').onclick=()=>open();
+  if(!readOnly)document.querySelector('#write').onclick=()=>open();
   render();
   if(returning&&url)queueMicrotask(resume);
   else refresh();

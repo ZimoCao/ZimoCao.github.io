@@ -26,7 +26,7 @@ body .hero-content { padding-top: clamp(68px, 7.4vw, 128px); }
 }
 .hero .hero-link:hover { text-decoration: none; }
 .hero:has(.doorway:hover, .hero-link:hover, .hero-link:focus-visible) .hero-link span:last-child {
-  background: var(--ember); color: #201a15; transform: translate(3px,-3px);
+  transform: translate(3px,-3px);
 }
 .doorway span {
   position: absolute; left: 50%; top: 50%; margin:-1.7rem; color: var(--ink); background: var(--paper);
